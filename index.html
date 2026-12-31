@@ -87,7 +87,16 @@
     <section class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
       <button class="modal-close" data-close="admin-modal" aria-label="Close">×</button>
       <p class="eyebrow">COLLECTION CONTROL</p><h2 id="admin-title">Manage your movies<span>.</span></h2>
-      <p class="notice">Demo mode: changes are saved in this browser only. Add a backend before using this as a shared, secure admin system.</p>
+      <p class="notice" id="admin-status">Sign in with your CineVerse administrator account to manage the shared movie library.</p>
+      <div class="admin-auth" id="admin-auth">
+        <form id="login-form" class="login-form">
+          <label>Admin email<input id="admin-email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+          <label>Password<input id="admin-password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+          <button class="primary-btn" type="submit" id="login-button">Sign in →</button>
+        </form>
+        <button class="ghost-btn hidden" type="button" id="logout-button">Sign out</button>
+      </div>
+      <div id="admin-tools" class="hidden">
       <form id="movie-form">
         <input type="hidden" id="movie-id">
         <div class="form-grid">
@@ -97,14 +106,19 @@
           <label>Rating (out of 10)<input id="movie-rating" type="number" min="0" max="10" step=".1" placeholder="8.5"></label>
           <label class="full">Poster image URL<input id="movie-poster" type="url" placeholder="https://example.com/poster.jpg"></label>
           <label class="full">Short description<textarea id="movie-description" rows="3" maxlength="500" placeholder="What is this movie about?"></textarea></label>
+          <label class="full">Video file (MP4, WebM or OGG)<input id="movie-video" type="file" accept="video/mp4,video/webm,video/ogg"></label>
+          <p class="form-help full">Upload only videos you created or have permission to distribute. Large uploads may take time and are subject to your storage provider's limits.</p>
         </div>
         <div class="form-actions"><button class="ghost-btn" type="button" id="reset-form">Clear</button><button class="primary-btn" type="submit" id="save-movie">Add movie →</button></div>
       </form>
       <div class="admin-list-heading"><h3>Existing movies</h3><span id="admin-count">0 titles</span></div>
       <div id="admin-list" class="admin-list"></div>
+      </div>
     </section>
   </div>
   <div class="toast hidden" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
