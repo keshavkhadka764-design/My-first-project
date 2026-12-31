@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="CineVerse — discover and manage your movie collection.">
+  <title>CineVerse — Movie Discovery</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CineVerse home"><span class="brand-mark">C</span> CINE<span>VERSE</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="trending">Trending</button>
+      <button class="nav-link" data-view="most-viewed">Most Viewed</button>
+      <button class="nav-link" data-view="library">All Movies</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="search-focus" aria-label="Focus search">⌕</button>
+      <button class="admin-btn" id="admin-open">Manage movies</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR NEXT GREAT WATCH STARTS HERE</p>
+        <h1>Stories worth<br><em>staying up for.</em></h1>
+        <p class="hero-description">Explore your collection, find something new, and keep your favourite films organised in one place.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="explore-btn">Explore movies <span>→</span></button>
+          <button class="ghost-btn" id="featured-details">Featured pick</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="hero-poster"><div class="poster-sun"></div><div class="poster-mountain"></div><span>CINEMA<br>IS A FEELING</span></div>
+        <div class="floating-tag">✦ CURATED FOR YOU</div>
+      </div>
+      <div class="hero-bottom"><span>DISCOVER · COLLECT · REVISIT</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="stats-strip" aria-label="Collection statistics">
+      <div><strong id="stat-movies">0</strong><span>Movies in collection</span></div>
+      <div><strong id="stat-views">0</strong><span>Total movie views</span></div>
+      <div><strong id="stat-genres">0</strong><span>Genres represented</span></div>
+      <div><strong id="stat-visits">1</strong><span>Visits on this device</span></div>
+    </section>
+
+    <section class="content-section" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="section-kicker">HANDPICKED FOR MOVIE LOVERS</p><h2 id="section-title">Explore the collection<span>.</span></h2></div>
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search titles, genres..." aria-label="Search movies"></label>
+      </div>
+      <div class="filter-row" id="filter-row">
+        <button class="chip selected" data-genre="All">All movies</button>
+        <button class="chip" data-genre="Action">Action</button>
+        <button class="chip" data-genre="Drama">Drama</button>
+        <button class="chip" data-genre="Comedy">Comedy</button>
+        <button class="chip" data-genre="Sci-Fi">Sci-Fi</button>
+        <button class="chip" data-genre="Thriller">Thriller</button>
+      </div>
+      <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="empty-state"><div>✧</div><h3>No movies found</h3><p>Try another search or add a movie to your collection.</p></div>
+    </section>
+
+    <section class="insight-section">
+      <div><p class="eyebrow">YOUR COLLECTION, AT A GLANCE</p><h2>What’s getting<br><em>the attention?</em></h2><p class="muted">Your most-viewed titles, based on views recorded by this app.</p></div>
+      <div class="top-list" id="top-list"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span> CINE<span>VERSE</span></a><p>A personal movie catalogue project · Built with HTML, CSS & JavaScript</p><span>© <span id="year"></span> CINEVERSE</span></footer>
+  <button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+  <div class="modal-backdrop hidden" id="movie-modal">
+    <section class="modal movie-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="modal-close" data-close="movie-modal" aria-label="Close">×</button>
+      <div id="detail-content"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="admin-modal">
+    <section class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <button class="modal-close" data-close="admin-modal" aria-label="Close">×</button>
+      <p class="eyebrow">COLLECTION CONTROL</p><h2 id="admin-title">Manage your movies<span>.</span></h2>
+      <p class="notice">Demo mode: changes are saved in this browser only. Add a backend before using this as a shared, secure admin system.</p>
+      <form id="movie-form">
+        <input type="hidden" id="movie-id">
+        <div class="form-grid">
+          <label>Movie title *<input id="movie-title" required maxlength="90" placeholder="e.g. Interstellar"></label>
+          <label>Release year<input id="movie-year" type="number" min="1888" max="2100" placeholder="2024"></label>
+          <label>Genre *<select id="movie-genre" required><option>Action</option><option>Adventure</option><option>Comedy</option><option>Drama</option><option>Fantasy</option><option>Horror</option><option>Romance</option><option>Sci-Fi</option><option>Thriller</option><option>Animation</option><option>Documentary</option></select></label>
+          <label>Rating (out of 10)<input id="movie-rating" type="number" min="0" max="10" step=".1" placeholder="8.5"></label>
+          <label class="full">Poster image URL<input id="movie-poster" type="url" placeholder="https://example.com/poster.jpg"></label>
+          <label class="full">Short description<textarea id="movie-description" rows="3" maxlength="500" placeholder="What is this movie about?"></textarea></label>
+        </div>
+        <div class="form-actions"><button class="ghost-btn" type="button" id="reset-form">Clear</button><button class="primary-btn" type="submit" id="save-movie">Add movie →</button></div>
+      </form>
+      <div class="admin-list-heading"><h3>Existing movies</h3><span id="admin-count">0 titles</span></div>
+      <div id="admin-list" class="admin-list"></div>
+    </section>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

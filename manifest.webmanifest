@@ -1,0 +1,9 @@
+{
+  "name": "CineVerse Movie Catalogue",
+  "short_name": "CineVerse",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b13",
+  "theme_color": "#090b13",
+  "description": "Discover and manage your personal movie collection."
+}
