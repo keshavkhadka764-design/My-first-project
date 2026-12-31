@@ -1,3 +1,12 @@
+(() => {
+"use strict";
+
+// Prevent the app from initializing twice if app.js is included more than once.
+if (window.__CINEVERSE_APP_INITIALIZED__) {
+ console.warn("CineVerse: app.js was loaded more than once; duplicate initialization skipped.");
+ return;
+}
+window.__CINEVERSE_APP_INITIALIZED__ = true;
 
 const STORAGE_KEY = "cineverse_movies_v1";
 const VISIT_KEY = "cineverse_visits_v1";
@@ -12,13 +21,20 @@ const starterMovies = [
 
 const $ = id => document.getElementById(id);
 
-const configured = window.CINEVERSE_CONFIG &&
-  !String(window.CINEVERSE_CONFIG.supabaseUrl).includes("PASTE_") &&
-  !String(window.CINEVERSE_CONFIG.supabaseAnonKey).includes("PASTE_");
+const config = window.CINEVERSE_CONFIG || {};
+const supabaseUrl = String(config.supabaseUrl || "").trim();
+const supabaseAnonKey = String(config.supabaseAnonKey || "").trim();
+const configured = Boolean(
+  supabaseUrl &&
+  supabaseAnonKey &&
+  !supabaseUrl.includes("PASTE_") &&
+  !supabaseAnonKey.includes("PASTE_") &&
+  typeof window.supabase?.createClient === "function"
+);
 
 const supabaseClient = configured ? window.supabase.createClient(
-  window.CINEVERSE_CONFIG.supabaseUrl,
-  window.CINEVERSE_CONFIG.supabaseAnonKey
+  supabaseUrl,
+  supabaseAnonKey
 ) : null;
 
 let movies = loadLocal(), activeGenre = "All", currentView = "home", adminUser = null;
@@ -449,5 +465,11 @@ if(supabaseClient){
  });
 }
 
-refreshAuth().then(loadSharedMovies);
+refreshAuth()
+ .then(loadSharedMovies)
+ .catch(error => {
+  console.error("CineVerse initialization error:", error);
+  if ($("admin-status")) showAdminStatus("CineVerse could not finish loading. Check the browser console for details.");
+ });
 render();
+})();
